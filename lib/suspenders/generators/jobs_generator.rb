@@ -3,12 +3,12 @@ require_relative "base"
 module Suspenders
   class JobsGenerator < Generators::Base
     def add_jobs_gem
-      gem "delayed_job_active_record"
+      gem "solid_queue"
       Bundler.with_clean_env { run "bundle install" }
     end
 
     def configure_background_jobs_for_rspec
-      generate "delayed_job:active_record"
+      generate "solid_queue:install"
     end
 
     def initialize_active_job
@@ -20,7 +20,7 @@ module Suspenders
 
     def configure_active_job
       configure_application_file(
-        "config.active_job.queue_adapter = :delayed_job",
+        "config.active_job.queue_adapter = :solid_queue",
       )
       configure_environment "test", "config.active_job.queue_adapter = :inline"
     end

@@ -175,19 +175,15 @@ RSpec.describe "Suspend a new project with default configuration" do
     application_config = IO.read("#{project_path}/config/application.rb")
 
     expect(application_config).to match(
-      /^ +config.active_job.queue_adapter = :delayed_job$/
+      /^ +config.active_job.queue_adapter = :solid_queue$/
     )
     expect(test_config).to match(
       /^ +config.active_job.queue_adapter = :inline$/
     )
   end
 
-  it "configs background jobs for rspec" do
-    delayed_job = IO.read("#{project_path}/bin/delayed_job")
-
-    expect(delayed_job).to match(
-      /^require 'delayed\/command'$/,
-    )
+  it "configs background jobs for solid queue" do
+    expect(File).to exist("#{project_path}/config/solid_queue.yml")
   end
 
   it "configs bullet gem in development" do
